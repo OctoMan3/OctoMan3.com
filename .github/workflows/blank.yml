@@ -1,0 +1,459 @@
+import {StyleSheet, Text, Image, TouchableOpacity,ScrollView,View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useState } from 'react';
+import { useFonts } from 'expo-font';
+import { Roboto_400Regular } from '@expo-google-fonts/roboto';
+const quizQuestions = [
+  {
+    Questions: 'What is the country with the highest population?',
+    Options: [
+      {
+        Text: 'China',
+        Image:
+          'https://t3.ftcdn.net/jpg/02/87/61/46/360_F_287614643_DfHlLcuAuNTd71EcxB8tlrcHOHCecRlg.jpg',
+      },
+      {
+        Text: 'India',
+        Image:
+          'https://t4.ftcdn.net/jpg/01/14/62/33/360_F_114623372_ZUIjiBqg3GGiTkkvFzAk4GJ0zpqliJE7.jpg',
+      },
+      {
+        Text: 'Germany',
+        Image: 'https://m.media-amazon.com/images/I/31hGmHtStWL.jpg',
+      },
+      {
+        Text: 'Russia',
+        Image:
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfDhx293VnVH1fPlcTFi7mNDHI_XcD_oWLkg&s',
+      },
+    ],
+    Answer: 'India',
+  },
+  {
+    Questions: 'What is the biggest organ in the human body?',
+    Options: [
+      {
+        Text: 'Skin',
+        Image:
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQs3LIIj3px9B4j4so1FA1f20aFbYWwBftivg&s',
+      },
+      {
+        Text: 'Stomach',
+        Image:
+          'https://www.kenhub.com/thumbor/f021JFZXyYtKlPDZCGeh_vlhnxQ=/fit-in/413x413/filters:fill(FFFFFF,true):watermark(/images/watermark_only_413.png,0,0,0):watermark(/logos/logo_url_sm.png,-10,-10,0):format(jpeg)/images/learnable/gastric-canal-1/ubFLyLpchmUWJmJeGBLkA_Gastric_canal.png',
+      },
+      {
+        Text: 'Brain',
+        Image:
+          'https://www.brainline.org/sites/all/modules/custom/bl_brain/images/brain-lateral.png',
+      },
+      {
+        Text: 'Heart',
+        Image:
+          'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgRUoVfhqSbbnv7LXsio1Wxtuyn5Si29a-gUXuUkIyC-Fxl6_T_uowTdt7Jugx-qF_mtIsxnzZdBERZxzsXYmNeUyg-VzDUY7R6ir3cAZ2jQbOUJafv0Zpk28ch9rZjTVOCqDuCfkGu8dGR9VpN0-_qBW_svOG4qUVT13xRn6_jcXVL337gKknrdvAcuA8/s16000-rw/Heart%20.jpg',
+      },
+    ],
+    Answer: 'Skin',
+  },
+  {
+    Questions: 'What is the hardest natural substance on earth?',
+    Options: [
+      {
+        Text: 'Bedrock',
+        Image:
+          'https://media.istockphoto.com/id/672146572/photo/irregular-pattern-of-a-rock-face-at-a-quarry.jpg?s=612x612&w=0&k=20&c=v9URQzKkOtXY8gYlm5yVHdw-agFxtWJsSWMxdTvvvlg=',
+      },
+      {
+        Text: 'Obsidian',
+        Image:
+          'https://cdn.zmescience.com/wp-content/uploads/2023/12/obsidian-rock-scaled.jpg',
+      },
+      {
+        Text: 'Iron',
+        Image:
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSk4rprzhGl0kE95eWK6gOHWoPhU2Ut2t_m5w&s',
+      },
+      {
+        Text: 'Diamond',
+        Image:
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzKqq5yHLwY4UHoMUf5sxQmyY8gEAo8fwxaQ&s',
+      },
+    ],
+    Answer: 'Diamond',
+  },
+  {
+    Questions: 'What is a polygon with 5 sides?',
+    Options: [
+      {
+        Text: 'Pentagon',
+        Image:
+          'https://cdn.mathblog.com/wp-content/uploads/2017/03/pentagon.jpeg',
+      },
+      {
+        Text: 'Hexagon',
+        Image:
+          'https://img.freepik.com/free-vector/stroke-hexagon-geometric-shape-vector_53876-175085.jpg?w=360',
+      },
+      {
+        Text: 'Decagon',
+        Image:
+          'https://www.shutterstock.com/image-vector/regular-polygon-decagon-flat-black-600nw-2493721095.jpg',
+      },
+      {
+        Text: 'Square',
+        Image: 'https://static.stands4.com/images/symbol/1815_square.png',
+      },
+    ],
+    Answer: 'Pentagon',
+  },
+  {
+    Questions: 'How did the Dinosaurs go Extinct?',
+    Options: [
+      {
+        Text: 'Aliens',
+        Image:
+          'https://images.fineartamerica.com/images/artworkimages/mediumlarge/3/t-rex-dinosaur-alien-abduction-nikolay-todorov.jpg',
+      },
+      {
+        Text: 'They got old',
+        Image:
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZtsgyc-i6CQXVFq-Da7jLvDKotURofY5jHg&s',
+      },
+      {
+        Text: 'Meteor',
+        Image:
+          'https://static01.nyt.com/images/2021/02/23/science/15comet/15comet-superJumbo.jpg',
+      },
+      {
+        Text: 'They ate each other',
+        Image:
+          'https://www.mydinosaurs.com/wp-content/uploads/2023/12/Epic-Fights-of-the-Prehistoric-Era-5-600x399.jpg',
+      },
+    ],
+    Answer: 'Meteor',
+  },
+  {
+    Questions: 'What is the main ingredient in Hummus?',
+    Options: [
+      {
+        Text: 'Lentils',
+        Image:
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGX5AMGlG7A-A3pJyxk2YxDe5QTGPn9i2aNg&s',
+      },
+      {
+        Text: 'Beans',
+        Image:
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2nYfrDs-jEmurhN7ogBileQfHbbULdKLsJw&s',
+      },
+      {
+        Text: 'Potatoes',
+        Image:
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTd2cQMUYQstQZ3cF0xx2vcld98c8tK_-e8Yw&s',
+      },
+      {
+        Text: 'Chickpeas',
+        Image:
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDR41YOFA4WTrCR357G4aO3hgn5AaK9D5rqw&s',
+      },
+    ],
+    Answer: 'Chickpeas',
+  },
+  {
+    Questions: 'What was the name of the bomb that was dropped on Nagasaki, Japan?',
+    Options: [
+      {
+        Text: 'Tsar Bomba',
+        Image:
+          'https://ahf.nuclearmuseum.org/wp-content/uploads/2016/01/Tsar_Bomba_Revised_User-Croquant%20with%20modifications%20by%20User-Hex%20(Own%20work)%20CC-BY-SA-3.0%20via%20Wikimedia%20Commons.jpg',
+      },
+      {
+        Text: 'Fat Man',
+        Image:
+          'https://www.shutterstock.com/image-photo/albuquerque-usa-10-232023-fat-260nw-2591056567.jpg',
+      },
+      {
+        Text: 'Little Boy',
+        Image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-Po594ZJVXw6PRnZokk5H2EEcuKAd94bCuw&s',
+      },
+      {
+        Text: 'Castle Bravo',
+        Image:
+          'https://nuclearweaponarchive.org/Usa/Weapons/Mk17.jpg',
+      },
+    ],
+    Answer: 'Fat Man',
+  },
+  {
+    Questions: 'What fell on Isaac Newtons head that led him to discover Gravity?',
+    Options: [
+      {
+        Text: 'A Cucumber',
+        Image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLI5BltNisH67uJtGNvq7Ay0KMeU7VH-MpDw&s',
+      },
+      {
+        Text: 'A Kiwi',
+        Image:
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwQjAfVMSv0rvTIJl97anIxiSC29qJZKjXSg&s',
+      },
+      {
+        Text: 'An Apple',
+        Image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9fZeRPr7lbAMoAX0CNNQSUrYNiMiwWqes_A&s',
+      },
+      {
+        Text: 'An Orange',
+        Image:
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQR1d55KRpVZtNZDCGxi193hqjtIhz1Nb-OBQ&s',
+      },
+    ],
+    Answer: 'An Apple',
+  },
+  {
+    Questions: 'What is the square root of 225?',
+    Options: [
+      {
+        Text: '5',
+        Image: 'https://cdn-icons-png.flaticon.com/512/3840/3840754.png',
+      },
+      {
+        Text: '25',
+        Image:
+          'https://cdn-icons-png.flaticon.com/512/9928/9928878.png',
+      },
+      {
+        Text: '15',
+        Image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQB0Bdq9TcjqZ9XytGI7myCjkn41UdH2MwlwQ&s',
+      },
+      {
+        Text: '55',
+        Image:
+          'https://cdn-icons-png.flaticon.com/512/9929/9929153.png',
+      },
+    ],
+    Answer: '15',
+  },
+  {
+    Questions: 'What 4/8 equal to?',
+    Options: [
+      {
+        Text: '3/6',
+        Image: 'https://etc.usf.edu/clipart/37100/37163/frac_03-06_37163_lg.gif',
+      },
+      {
+        Text: '11/2',
+        Image:
+          'https://feliciabender.com/wp-content/uploads/2023/10/FB_Life-Path_11-2.png',
+      },
+      {
+        Text: '6/7',
+        Image: 'https://etc.usf.edu/clipart/37200/37200/frac_06-07_37200_lg.gif',
+      },
+      {
+        Text: '5/5',
+        Image:
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRL65H2wWLln0GR4WXxJPt8BTn80JEXdxb48w&s',
+      },
+    ],
+    Answer: '3/6',
+  },
+];
+export default function App() {
+  const [screen, setscreen] = useState('home');
+  const [currentquestionindex, setcurrentquestionindex] = useState(0);
+  const [selectedAnswer, setSelectedAnswer] = useState(null);
+  const [score, setscore] = useState(0);
+  const handleStartQuiz = () => {
+    setscreen('quiz');
+    setcurrentquestionindex(0);
+    setSelectedAnswer(null);
+    setscore(0);
+  };
+  const handleRetry = () => {
+    setscreen('quiz');
+    setcurrentquestionindex(0);
+    setscore(0);
+    setSelectedAnswer(null);
+  };
+  const handleanswer = (Answer) => {
+    setSelectedAnswer(Answer);
+    if (Answer === quizQuestions[currentquestionindex].Answer) {
+      setscore(score + 1);
+    }
+    setTimeout(() => {
+      if (currentquestionindex < quizQuestions.length - 1) {
+        setcurrentquestionindex(currentquestionindex + 1);
+        setSelectedAnswer(null);
+      } else {
+        setscreen('results');
+      }
+    }, 1000);
+  };
+  const getOptionstyle = (Option) => {
+    if (selectedAnswer === null) {
+      return styles.optionButton;
+    }
+    if (Option.Text === quizQuestions[currentquestionindex].Answer)
+      return [styles.optionButton, styles.correctOption];
+    if (Option.Text === selectedAnswer)
+      return [styles.optionButton, styles.wrongOption];
+    return styles.optionButton;
+  };
+  let [fontsloaded] = useFonts({
+    Roboto_400Regular,
+    Peligro: require('./PeligroInminente.ttf'),
+    Bob: require('./04B_30__.TTF'),
+    Jimmy: require('./AMORIA.otf'),
+    Billy: require('./VintageLegacy-Regular.otf')
+    
+  });
+  if (!fontsloaded) {
+   
+  }
+  if (screen === 'home') {
+    return (
+      <LinearGradient
+        colors={['navy', '#a1238d', 'white', '#d15030', '#adf786']}
+        style={styles.container}>
+        <ScrollView>
+        <Text style={styles.bigFontSize}>Welcome</Text>
+        <Text style={styles.chapter}>
+          Your Highscore: {score}/{quizQuestions.length}
+        </Text>
+        <Image
+          source={{
+            uri: 'https://png.pngtree.com/png-clipart/20250108/original/pngtree-big-gold-trophy-png-image_19782702.png',
+          }}
+          style={{ height: 350, width: 350 }}
+        />
+        <Text style={styles.paragraph}>Lets test your general knowledge with a few questions.</Text>
+        <TouchableOpacity style={styles.button} onPress={handleStartQuiz}>
+          Get Started
+        </TouchableOpacity>
+        </ScrollView>
+      </LinearGradient>
+    );
+  }
+  if (screen === 'quiz') {
+    const question = quizQuestions[currentquestionindex];
+    return (
+      <LinearGradient
+        colors={['teal', 'coral', 'grey', 'brown', 'green']}
+        style={styles.container}>
+        <ScrollView>
+          <Text style={styles.NewStyle}>Quiz Time!</Text>
+          <Text style={styles.chapter}> {question.Questions} </Text>
+          <View style={styles.optionrow}>
+            {question.Options.map((Option, index) => (
+              <TouchableOpacity
+                key={index}
+                onPress={() => handleanswer(Option.Text)}
+                style={getOptionstyle(Option)}
+                disabled={selectedAnswer !== null}>
+                Option
+                <Text style={styles.paragraph}>{Option.Text}</Text>
+                <Image
+                  source={{ uri: Option.Image }}
+                  style={{ height: 100, width: 100 }}
+                />
+              </TouchableOpacity>
+            ))}
+          </View>
+        </ScrollView>
+      </LinearGradient>
+    );
+  }
+  if (screen === 'results') {
+    return (
+      <LinearGradient
+        colors={['aquamarine', '#a987bc', 'grey', '#d06F13c', '#7cb98a']}
+        style={styles.container}>
+        <Text style={styles.NewStyle}>Try Again</Text>
+        <Image
+          source={{
+            uri: 'https://img.freepik.com/premium-vector/restart-button_592324-28768.jpg',
+          }}
+          style={{ height: 350, width: 350 }}
+        />
+        <Text style={styles.NewStyle}>
+          Your Score: {score}/{quizQuestions.length}
+        </Text>
+
+        <TouchableOpacity style={styles.button} onPress={handleRetry}>
+          {' '}
+          <Text style = {styles.NewStyle}>Try Again </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.button}
+          onPress={() => setscreen('home')}>
+          {' '}
+          <Text style = {styles.NewStyle}>Home </Text>
+        </TouchableOpacity>
+      </LinearGradient>
+    );
+  }
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    backgroundColor: '#ecf0f1',
+    padding: 8,
+  },
+  paragraph: {
+    margin: 24,
+    fontSize: 25,
+    fontWeight: 'bold',
+    textAlign: 'center',
+    fontFamily: 'Peligro',
+    
+  },
+  chapter: {
+    margin: 24,
+    fontSize: 25,
+    fontWeight: 'bold',
+    textAlign: 'center',
+    fontFamily: 'Bob',
+  },
+  button: {
+    width: '100%',
+    height: '15%',
+    borderWidth: 1,
+    padding: 10,
+    borderRadius: 10,
+    alignItems: 'center',
+    backgroundColor: '#3bbed0',
+    color: '#5fd3c2',
+    fontSize: 50,
+    textAlign: 'center',
+    marginBottom: 10,
+    fontFamily: 'Jimmy',
+  },
+  optionrow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    width: '100%',
+  },
+  optionButton: {
+    width: '45%',
+    borderRadius: 15,
+    padding: 10,
+    backgroundColor: 'gray',
+    alignItems: 'center',
+    marginVertical: 10,
+  },
+  correctOption: {
+    backgroundColor: 'green',
+  },
+  wrongOption: {
+    backgroundColor: 'red',
+  }, 
+  bigFontSize: {
+    fontSize: 40,
+    fontFamily: 'Billy',
+    alignItems: 'center',
+  },
+  NewStyle: {
+    fontFamily: 'Billy',
+    fontSize: 25,
+  },
+});
